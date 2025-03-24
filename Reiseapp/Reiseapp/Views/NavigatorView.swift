@@ -7,7 +7,14 @@
 
 import SwiftUI
 
-struct ContentView: View {
+//MARK: TabBar
+//Tab 1 HomeView
+//Tab 2 Flüge
+//Tab 3 Wetter
+//Tab 4 Einstellungen
+
+
+struct NavigatorView: View {
     var body: some View {
         VStack {
             Image(systemName: "globe")
@@ -20,5 +27,5 @@ struct ContentView: View {
 }
 
 #Preview {
-    ContentView()
+    NavigatorView()
 }
