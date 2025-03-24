@@ -15,17 +15,27 @@ import SwiftUI
 
 
 struct NavigatorView: View {
+    @State var selection = "Reisen"
+ //   @ObservedObject var platzHalter: PlatzHalter = .shared
+        
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        TabView(selection: $selection) {
+            Tab("Reisen", systemImage: "sailboat", value: "Reisen") {
+               HomeView()
+            }
+//            .badge(platzHalter.itemCount > 0 ? "\(platzHalter.itemCount)" : "")
+            Tab("Flüge", systemImage: "airplane", value: "Flüge") {
+               SearchFlightView()
+            }
+            Tab("Wetter", systemImage: "cloud.sun", value: "Wetter") {
+               WeatherView()
+            }
+            Tab("Einstellungen", systemImage: "gear", value: "Einstellungen") {
+                SettingsView()
+            }
         }
-        .padding()
     }
 }
-
 #Preview {
     NavigatorView()
 }
