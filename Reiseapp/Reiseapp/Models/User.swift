@@ -12,6 +12,10 @@
 // Bevorzugter Flughafen
 // Datenfreigabe (Cookies)
 import Foundation
+<<<<<<< HEAD
+=======
+
+>>>>>>> 19d347087ef4d2c7a26497512cbe3f0ed18da80c
 struct User {
     var email: String = "testuser@mail.com"
     var password: String = "test123"
