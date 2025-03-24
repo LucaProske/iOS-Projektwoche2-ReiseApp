@@ -21,17 +21,25 @@ struct NavigatorView: View {
     var body: some View {
         TabView(selection: $selection) {
             Tab("Reisen", systemImage: "sailboat", value: "Reisen") {
-               HomeView()
+                NavigationStack {
+                    HomeView()
+                }
             }
 //            .badge(platzHalter.itemCount > 0 ? "\(platzHalter.itemCount)" : "")
             Tab("Flüge", systemImage: "airplane", value: "Flüge") {
-               SearchFlightView()
+                NavigationStack {
+                    SearchFlightView()
+                }
             }
             Tab("Wetter", systemImage: "cloud.sun", value: "Wetter") {
-               WeatherView()
+                NavigationStack {
+                    WeatherView()
+                }
             }
             Tab("Einstellungen", systemImage: "gear", value: "Einstellungen") {
-                SettingsView()
+                NavigationStack {
+                    SettingsView()
+                }
             }
         }
     }
