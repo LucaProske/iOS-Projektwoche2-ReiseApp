@@ -5,5 +5,16 @@
 //  Created by Dietmar Otto on 24.03.25.
 //
 
-//MARK: title, TravelStart, TravelZiel, startDate, endDate, Image, Array [Travellers], TicketPreis, Erstellungsdatum, 
+ 
 import Foundation
+struct Travel {
+    var title: String
+    var travelStart: Date
+    var travelEnd: Date
+    var depaturedestination: String
+    var arrivalDestination: String
+    var ticketPrice: Double
+    var traveler: [Traveler]
+    var createDate: Date
+    
+}
