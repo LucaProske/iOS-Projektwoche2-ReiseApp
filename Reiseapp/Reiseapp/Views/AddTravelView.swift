@@ -6,10 +6,91 @@
 //
 
 import SwiftUI
+import PhotosUI
+import SwiftData
 
 struct AddTravelView: View {
+    @Environment(\.dismiss) var dismiss
+    @Environment(\.modelContext) var modelContext
+    @StateObject var viewModel = AddTravelViewModel()
+    @State private var showingImagePicker = false
+    @State private var newTravelerFirstName = ""
+    @State private var newTravelerLastName = ""
+    @State private var newTravelerAge: Int?
+
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        NavigationStack {
+            Form {
+                Section("Reiseinformationen") {
+                    TextField("Titel", text: $viewModel.title)
+                    DatePicker("Startdatum", selection: $viewModel.travelStart, displayedComponents: .date)
+                    DatePicker("Enddatum", selection: $viewModel.travelEnd, displayedComponents: .date)
+                    TextField("Abreiseziel", text: $viewModel.departureDestination)
+                    TextField("Ankunftsziel", text: $viewModel.arrivalDestination)
+                    TextField("Ticketpreis", text: $viewModel.ticketPriceString)
+                        .keyboardType(.decimalPad)
+                }
+
+                Section("Reisende") {
+                    if viewModel.localTravelers.isEmpty {
+                        Text("Noch keine Reisende hinzugefügt.")
+                            .foregroundColor(.secondary)
+                    } else {
+                        List {
+                            ForEach(viewModel.localTravelers) { traveler in
+                                HStack {
+                                    Text("\(traveler.firstName) \(traveler.lastName), Alter: \(traveler.age)")
+                                    Spacer()
+                                    Button(role: .destructive) {
+                                        viewModel.removeLocalTraveler(traveler: traveler)
+                                    } label: {
+                                        Image(systemName: "xmark.circle.fill")
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    HStack {
+                        TextField("Vorname", text: $newTravelerFirstName)
+                        TextField("Nachname", text: $newTravelerLastName)
+                        TextField("Alter", value: $newTravelerAge, format: .number)
+                            .keyboardType(.numberPad)
+                        Button {
+                            if !newTravelerFirstName.isEmpty && !newTravelerLastName.isEmpty && newTravelerAge != nil {
+                                let newTraveler = Traveler(firstName: newTravelerFirstName, lastName: newTravelerLastName, age: newTravelerAge!)
+                                viewModel.addLocalTraveler(traveler: newTraveler)
+                                newTravelerFirstName = ""
+                                newTravelerLastName = ""
+                                newTravelerAge = nil
+                            }
+                        } label: {
+                            Image(systemName: "plus.circle.fill")
+                        }
+                        .disabled(newTravelerFirstName.isEmpty || newTravelerLastName.isEmpty || newTravelerAge == nil)
+                    }
+                }
+
+                Section("Gesamtpreis") {
+                    Text("Gesamtpreis: \(viewModel.totalPrice, specifier: "%.2f") €")
+                }
+            }
+            .navigationTitle("Neue Reise hinzufügen")
+            .toolbar {
+                ToolbarItem(placement: .navigationBarLeading) {
+                    Button("Abbrechen") {
+                        dismiss()
+                    }
+                }
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Button("Speichern") {
+                        viewModel.saveTravel(modelContext: modelContext)
+                        dismiss()
+                    }
+                    .disabled(viewModel.isSaveButtonDisabled)
+                }
+            }
+        }
     }
 }
 

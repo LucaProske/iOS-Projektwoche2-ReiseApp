@@ -7,9 +7,18 @@
 
 
 import Foundation
+import SwiftData
 
-struct Traveler {
+@Model
+class Traveler: Identifiable {
+    @Attribute(.unique) public var id: UUID = UUID()
     var firstName: String
     var lastName: String
-    var age: Int?
+    var age: Int
+
+    init(firstName: String, lastName: String, age: Int) {
+        self.firstName = firstName
+        self.lastName = lastName
+        self.age = age
+    }
 }
