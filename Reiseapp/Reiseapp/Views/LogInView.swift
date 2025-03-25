@@ -101,9 +101,9 @@ struct LogInView: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .center)
             }
-        }
-        .navigationDestination(isPresented: $navigateToNavigator) {
-            NavigatorView()
+            .navigationDestination(isPresented: $navigateToNavigator) {
+                NavigatorView()
+            }
         }
         .onChange(of: viewModel.loginSuccess) { newValue in
             if newValue {

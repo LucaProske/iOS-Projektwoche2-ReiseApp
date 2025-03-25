@@ -7,7 +7,10 @@
 
  
 import Foundation
-struct Travel {
+import SwiftData
+
+@Model
+final class Travel {
     var title: String
     var travelStart: Date
     var travelEnd: Date
@@ -16,5 +19,15 @@ struct Travel {
     var ticketPrice: Double
     var traveler: [Traveler]
     var createDate: Date
-    
+
+    init(title: String = "", travelStart: Date = Date(), travelEnd: Date = Date(), depaturedestination: String = "", arrivalDestination: String = "", ticketPrice: Double = 0.0, traveler: [Traveler] = [], createDate: Date = Date()) {
+        self.title = title
+        self.travelStart = travelStart
+        self.travelEnd = travelEnd
+        self.depaturedestination = depaturedestination
+        self.arrivalDestination = arrivalDestination
+        self.ticketPrice = ticketPrice
+        self.traveler = traveler
+        self.createDate = createDate
+    }
 }
