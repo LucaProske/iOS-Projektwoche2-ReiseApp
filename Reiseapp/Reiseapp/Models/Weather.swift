@@ -24,5 +24,5 @@ struct Weather: Codable, Identifiable {
     let icon: String
 }
 struct Main: Codable {
-    let tempature: Double
+    let temprature: Double
 }
