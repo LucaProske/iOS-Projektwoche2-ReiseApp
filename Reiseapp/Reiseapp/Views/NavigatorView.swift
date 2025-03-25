@@ -42,6 +42,7 @@ struct NavigatorView: View {
                 }
             }
         }
+        .navigationBarBackButtonHidden(true)
     }
 }
 #Preview {
