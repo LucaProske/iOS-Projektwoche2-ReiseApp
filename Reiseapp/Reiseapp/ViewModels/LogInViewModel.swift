@@ -9,10 +9,11 @@ import Foundation
 
 class LoginViewModel: ObservableObject {
     @Published var email = ""
-        @Published var password = ""
-        @Published var isPasswordVisible = false
-        @Published var loginFailed = false
-        @Published var invalidEmail = false
+    @Published var password = ""
+    @Published var isPasswordVisible = false
+    @Published var loginFailed = false
+    @Published var invalidEmail = false
+    @Published var loginSuccess = false
     
     let testUser = User()
     
@@ -31,15 +32,17 @@ class LoginViewModel: ObservableObject {
         
         if email == testUser.email && password == testUser.password {
             loginFailed = false
-            NavigatorView()
+            loginSuccess = true
         } else {
             loginFailed = true
+            loginSuccess = false
         }
     }
     
     
     func isValidEmail(_ email: String) -> Bool {
-        let emailRegex = "[A-Z0-9a-z._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}"
-        return email.range(of: emailRegex, options: .regularExpression, range: nil, locale: nil) != nil
-    }
+            let emailRegex = "[A-Z0-9a-z._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,64}"
+            let emailPredicate = NSPredicate(format:"SELF MATCHES %@", emailRegex)
+            return emailPredicate.evaluate(with: email)
+        }
 }
