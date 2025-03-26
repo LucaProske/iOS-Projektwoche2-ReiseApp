@@ -50,4 +50,5 @@ struct NavigatorView: View {
 #Preview {
     NavigatorView()
         .environmentObject(TravelViewModel())
+        .modelContainer(for: [Travel.self])
 }

@@ -8,7 +8,6 @@
 import SwiftUI
 
 struct TravelDetailView: View {
-    @EnvironmentObject var travels: TravelViewModel
     let travel: Travel
     var body: some View {
         ZStack {
