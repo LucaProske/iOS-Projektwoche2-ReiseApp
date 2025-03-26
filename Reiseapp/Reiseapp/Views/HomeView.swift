@@ -12,7 +12,7 @@ struct HomeView: View {
     @State private var showAddTravelSheet: Bool = false
     @EnvironmentObject var travelViewModel: TravelViewModel
     @Environment(\.modelContext) private var context
-
+    @State private var showEditTravelSheet: Bool = false
     var body: some View {
         ZStack {
             GeometryReader { geometry in
@@ -46,10 +46,14 @@ struct HomeView: View {
                         }
                     }
                     .swipeActions {
-                        Button("", systemImage: "trash") {
+                        Button(role: .destructive){
                             context.delete(travel)
+                        } label: {
+                            Label("Löschen", systemImage: "")
                         }
-                        .tint(.red)
+                        Button("Bearbeiten", systemImage: ""){
+                            showEditTravelSheet.toggle()
+                        }
                     }
                 }
             }
@@ -64,6 +68,11 @@ struct HomeView: View {
             }
             .sheet(isPresented: $showAddTravelSheet) {
                 AddTravelView()
+                    .presentationDragIndicator(.visible)
+                    .presentationDetents([.large])
+            }
+            .sheet(isPresented: $showEditTravelSheet) {
+                EditTravelDetailView()
                     .presentationDragIndicator(.visible)
                     .presentationDetents([.large])
             }
