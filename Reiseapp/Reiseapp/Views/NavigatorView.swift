@@ -16,8 +16,10 @@ import SwiftUI
 
 struct NavigatorView: View {
     @State var selection = "Reisen"
- //   @ObservedObject var platzHalter: PlatzHalter = .shared
-        
+
+    init() {
+        UITabBar.appearance().unselectedItemTintColor = UIColor.white
+    }
     var body: some View {
         TabView(selection: $selection) {
             Tab("Reisen", systemImage: "sailboat", value: "Reisen") {
@@ -25,7 +27,6 @@ struct NavigatorView: View {
                     HomeView()
                 }
             }
-//            .badge(platzHalter.itemCount > 0 ? "\(platzHalter.itemCount)" : "")
             Tab("Flüge", systemImage: "airplane", value: "Flüge") {
                 NavigationStack {
                     SearchFlightView()
@@ -42,9 +43,11 @@ struct NavigatorView: View {
                 }
             }
         }
+        .tint(.yellow)
         .navigationBarBackButtonHidden(true)
     }
 }
 #Preview {
     NavigatorView()
+        .environmentObject(TravelViewModel())
 }

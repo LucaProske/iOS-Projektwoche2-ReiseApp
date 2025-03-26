@@ -9,6 +9,7 @@ import SwiftUI
 
 @main
 struct ReiseappApp: App {
+    @StateObject private var travel = TravelViewModel()
     var body: some Scene {
         WindowGroup {
             LogInView()
