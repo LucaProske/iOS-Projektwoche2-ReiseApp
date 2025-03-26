@@ -7,7 +7,8 @@
 
  
 import Foundation
-struct Travel {
+struct Travel: Identifiable {
+    var id = UUID()
     var title: String
     var travelStart: Date
     var travelEnd: Date
@@ -16,5 +17,4 @@ struct Travel {
     var ticketPrice: Double
     var traveler: [Traveler]
     var createDate: Date
-    
 }

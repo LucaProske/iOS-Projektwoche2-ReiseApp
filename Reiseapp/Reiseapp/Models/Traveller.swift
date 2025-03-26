@@ -8,7 +8,8 @@
 
 import Foundation
 
-struct Traveler {
+struct Traveler: Identifiable {
+    var id = UUID()
     var firstName: String
     var lastName: String
     var age: Int?
