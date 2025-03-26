@@ -10,7 +10,8 @@ import Foundation
 import SwiftData
 
 @Model
-final class Travel {
+final class Travel: Identifiable {
+    var id = UUID()
     var title: String
     var travelStart: Date
     var travelEnd: Date
