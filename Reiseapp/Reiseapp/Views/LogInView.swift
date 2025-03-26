@@ -9,7 +9,7 @@ import SwiftUI
 
 struct LogInView: View {
     @EnvironmentObject private var viewModel: LoginViewModel
-
+    
     var body: some View {
         ZStack {
             GeometryReader { geometry in
@@ -55,7 +55,10 @@ struct LogInView: View {
                             Image(systemName: viewModel.isPasswordVisible ? "eye.slash.fill" : "eye.fill")
                                 .foregroundColor(.gray)
                         }
-                        .padding(.trailing)
+                        Toggle("Angemeldet bleiben", isOn: $viewModel.stayLoggedIn)
+                            .foregroundColor(.white)
+                            .padding(.horizontal)
+                            .padding(.trailing)
                     }
                     
                     if viewModel.loginFailed {
