@@ -107,4 +107,5 @@ struct LogInView: View {
 //var password: String = "test123"
 #Preview {
     LogInView()
+        .environmentObject(LoginViewModel())
 }
