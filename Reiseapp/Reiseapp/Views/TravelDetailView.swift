@@ -46,5 +46,5 @@ struct TravelDetailView: View {
 }
 
 #Preview {
-    TravelDetailView(travel: Travel(title: "Familienurlaub", travelStart: Date(), travelEnd: Date(), depaturedestination: "Hannover", arrivalDestination: "Kroatien", ticketPrice: 250, traveler: [Traveler(firstName: "Peter", lastName: "Weiß")], createDate: Date()))
+    TravelDetailView(travel: Travel(title: "Familienurlaub", travelStart: Date(), travelEnd: Date(), depaturedestination: "Hannover", arrivalDestination: "Kroatien", ticketPrice: 250, traveler: [Traveler(firstName: "Peter", lastName: "Weiß", age: 23)], createDate: Date()))
 }
