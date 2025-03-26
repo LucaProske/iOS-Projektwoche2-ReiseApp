@@ -105,7 +105,7 @@ struct LogInView: View {
                 NavigatorView()
             }
         }
-        .onChange(of: viewModel.loginSuccess) { newValue in
+        .onChange(of: viewModel.loginSuccess) { _, newValue in
             if newValue {
                 navigateToNavigator = true
             }
