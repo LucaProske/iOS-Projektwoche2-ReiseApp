@@ -7,13 +7,6 @@
 
 import SwiftUI
 
-//MARK: TabBar
-//Tab 1 HomeView
-//Tab 2 Flüge
-//Tab 3 Wetter
-//Tab 4 Einstellungen
-
-
 struct NavigatorView: View {
     @State var selection = "Reisen"
 
@@ -21,30 +14,36 @@ struct NavigatorView: View {
         UITabBar.appearance().unselectedItemTintColor = UIColor.white
     }
     var body: some View {
-        TabView(selection: $selection) {
-            Tab("Reisen", systemImage: "sailboat", value: "Reisen") {
-                NavigationStack {
-                    HomeView()
+        ZStack {
+            TabView(selection: $selection){
+                Tab("Reisen", systemImage: "sailboat", value: "Reisen") {
+                    NavigationStack {
+                        HomeView()
+                            .background(BackgroundView())
+                    }
+                }
+                Tab("Flüge", systemImage: "airplane", value: "Flüge") {
+                    NavigationStack {
+                        SearchFlightView()
+                            .background(BackgroundView())
+                    }
+                }
+                Tab("Wetter", systemImage: "cloud.sun", value: "Wetter") {
+                    NavigationStack {
+                        WeatherView()
+                            .background(BackgroundView())
+                    }
+                }
+                Tab("Einstellungen", systemImage: "gear", value: "Einstellungen") {
+                    NavigationStack {
+                        SettingsView()
+                            .background(BackgroundView())
+                    }
                 }
             }
-            Tab("Flüge", systemImage: "airplane", value: "Flüge") {
-                NavigationStack {
-                    SearchFlightView()
-                }
-            }
-            Tab("Wetter", systemImage: "cloud.sun", value: "Wetter") {
-                NavigationStack {
-                    WeatherView()
-                }
-            }
-            Tab("Einstellungen", systemImage: "gear", value: "Einstellungen") {
-                NavigationStack {
-                    SettingsView()
-                }
-            }
+            .tint(.yellow)
+            .navigationBarBackButtonHidden(true)
         }
-        .tint(.yellow)
-        .navigationBarBackButtonHidden(true)
     }
 }
 #Preview {
