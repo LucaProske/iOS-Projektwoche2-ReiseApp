@@ -43,6 +43,8 @@ struct SettingsView: View {
                 }
             }
             .navigationTitle("Einstellungen")
+            .scrollContentBackground(.hidden)
+                        .background(Color.gray.opacity(0.4))
         }
     }
 }
