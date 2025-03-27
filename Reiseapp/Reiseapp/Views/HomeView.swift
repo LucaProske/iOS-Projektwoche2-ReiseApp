@@ -14,16 +14,7 @@ struct HomeView: View {
     @Environment(\.modelContext) private var context
     @State private var showEditTravelSheet: Bool = false
     var body: some View {
-        ZStack {
-            GeometryReader { geometry in
-                Image("background")
-                    .resizable()
-                    .scaledToFill()
-                    .aspectRatio(contentMode: .fill)
-                    .frame(width: geometry.size.width)
-                    .edgesIgnoringSafeArea(.all)
-                    .opacity(0.7)
-            }
+
             VStack{
                 Spacer()
                     .frame(height: 5)
@@ -76,7 +67,6 @@ struct HomeView: View {
                     .presentationDragIndicator(.visible)
                     .presentationDetents([.large])
             }
-        }
     }
 }
 
