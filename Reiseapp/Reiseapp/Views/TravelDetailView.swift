@@ -68,6 +68,10 @@ struct TravelDetailView: View {
                         }
                     }
                     .foregroundColor(.black)
+                    Section("Gesamtbetrag") {
+                        Text("\(String(format: "%.2f" ,travel.ticketPrice)) €")
+                    }
+                    .foregroundColor(.black)
                 }
                 .scrollContentBackground(.hidden)
                
