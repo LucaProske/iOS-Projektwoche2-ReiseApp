@@ -10,12 +10,15 @@ import SwiftUI
 struct BackgroundView: View {
     var body: some View {
         
+        GeometryReader { geometry in
             Image("background")
-            .resizable()
-            .scaledToFill()
-            .aspectRatio(contentMode: .fill)
-            .edgesIgnoringSafeArea(.all)
-            .opacity(0.7)
+                .resizable()
+                .scaledToFill()
+                .aspectRatio(contentMode: .fill)
+                .frame(width: geometry.size.width)
+                .edgesIgnoringSafeArea(.all)
+                .opacity(0.7)
+        }
     }
 }
 

@@ -18,26 +18,34 @@ struct NavigatorView: View {
             TabView(selection: $selection){
                 Tab("Reisen", systemImage: "sailboat", value: "Reisen") {
                     NavigationStack {
-                        HomeView()
-                            .background(BackgroundView())
+                        ZStack {
+                            BackgroundView()
+                            HomeView()
+                        }
                     }
                 }
                 Tab("Flüge", systemImage: "airplane", value: "Flüge") {
                     NavigationStack {
-                        SearchFlightView()
-                            .background(BackgroundView())
+                        ZStack {
+                            BackgroundView()
+                            SearchFlightView()
+                        }
                     }
                 }
                 Tab("Wetter", systemImage: "cloud.sun", value: "Wetter") {
                     NavigationStack {
-                        WeatherView()
-                            .background(BackgroundView())
+                        ZStack {
+                            BackgroundView()
+                            WeatherView()
+                        }
                     }
                 }
                 Tab("Einstellungen", systemImage: "gear", value: "Einstellungen") {
                     NavigationStack {
-                        SettingsView()
-                            .background(BackgroundView())
+                        ZStack {
+                            BackgroundView()
+                            SettingsView()
+                        }
                     }
                 }
             }
