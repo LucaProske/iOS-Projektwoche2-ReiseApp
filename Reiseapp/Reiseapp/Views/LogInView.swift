@@ -9,7 +9,7 @@ import SwiftUI
 
 struct LogInView: View {
     @EnvironmentObject private var viewModel: LoginViewModel
-
+    
     var body: some View {
         ZStack {
             GeometryReader { geometry in
@@ -41,13 +41,11 @@ struct LogInView: View {
                         if viewModel.isPasswordVisible {
                             TextField("Passwort", text: $viewModel.password)
                                 .padding()
-                                .background(Color.white.opacity(0.8))
-                                .cornerRadius(8)
+                                
                         } else {
                             SecureField("Passwort", text: $viewModel.password)
                                 .padding()
-                                .background(Color.white.opacity(0.8))
-                                .cornerRadius(8)
+                               
                         }
                         Button(action: {
                             viewModel.isPasswordVisible.toggle()
@@ -55,9 +53,21 @@ struct LogInView: View {
                             Image(systemName: viewModel.isPasswordVisible ? "eye.slash.fill" : "eye.fill")
                                 .foregroundColor(.gray)
                         }
-                        .padding(.trailing)
                     }
-                    
+                    .background(Color.white.opacity(0.8))
+                    .cornerRadius(8)
+                    HStack {
+                        Text("Angemeldet bleiben")
+                        Image(systemName: viewModel.stayLoggedIn ? "checkmark.circle.fill" : "circle")
+                            .foregroundColor(viewModel.stayLoggedIn ? .blue : .gray)
+                            .onTapGesture {
+                                if viewModel.stayLoggedIn {
+                                    viewModel.stayLoggedIn = false
+                                } else {
+                                    viewModel.stayLoggedIn = true
+                                }
+                            }
+                    }
                     if viewModel.loginFailed {
                         Text("Login fehlgeschlagen. Bitte überprüfen Sie die E-Mail oder das Passwort.")
                             .foregroundColor(.red)
@@ -87,8 +97,11 @@ struct LogInView: View {
                         print("Registrieren Button geklickt (keine Funktion)")
                     }) {
                         Text("Registrieren")
-                            .foregroundColor(.blue)
-                            .padding(.top, 10)
+                            .padding()
+                            .frame(maxWidth: .infinity)
+                            .background(Color.blue)
+                            .cornerRadius(8)
+                            .foregroundStyle(.white)
                     }
                 }
                 .frame(maxWidth: 600)

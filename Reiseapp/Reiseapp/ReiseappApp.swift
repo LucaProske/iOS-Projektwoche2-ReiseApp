@@ -16,7 +16,7 @@ struct ReiseappApp: App {
     var body: some Scene {
         WindowGroup {
             Group {
-                if loginViewModel.loginSuccess {
+                if UserDefaults.standard.bool(forKey: "isUserLoggedIn") || loginViewModel.loginSuccess {
                     NavigatorView()
                 } else {
                     LogInView()

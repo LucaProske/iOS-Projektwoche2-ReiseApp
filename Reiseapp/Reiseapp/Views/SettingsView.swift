@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct SettingsView: View {
+    @EnvironmentObject private var loginViewModel: LoginViewModel
     @AppStorage("darkModeEnabled") private var darkModeEnabled: Bool = false
     @State private var sendUserData: Bool = true
     @State private var startLocation: String = ""
@@ -31,6 +32,13 @@ struct SettingsView: View {
                         if let url = URL(string: "tel://+491746060695") {
                             UIApplication.shared.open(url)
                         }
+                    }
+                    
+                }
+                Section(header: Label("Konto", systemImage: "person")) {
+                    Button("Abmelden") {
+                        UserDefaults.standard.set(false, forKey: "isUserLoggedIn")
+                        loginViewModel.loginSuccess = false
                     }
                 }
             }
