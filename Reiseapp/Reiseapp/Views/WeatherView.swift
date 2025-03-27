@@ -6,9 +6,12 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct WeatherView: View {
     @StateObject private var viewModel = WeatherViewModel()
+    @Query(sort: \Travel.createDate, order: .reverse) private var travels: [Travel]
+    @Environment(\.modelContext) private var context
 
     var body: some View {
         VStack {
@@ -69,10 +72,14 @@ struct WeatherView: View {
         }
         .navigationTitle("Wetter")
         .onAppear {
+            if let lastTravel = travels.first {
+                viewModel.location = lastTravel.arrivalDestination
+            }
             viewModel.loadWeather()
         }
     }
 }
+
 
 #Preview {
     WeatherView()
