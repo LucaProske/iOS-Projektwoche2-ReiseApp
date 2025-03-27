@@ -50,7 +50,7 @@ class AddTravelViewModel: ObservableObject {
 
     var totalPrice: Double {
         if let price = Double(ticketPriceString) {
-            return price * Double(localTravelers.count + 1)
+            return price * Double(localTravelers.count)
         }
         return 0.0
     }

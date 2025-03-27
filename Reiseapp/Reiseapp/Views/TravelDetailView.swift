@@ -37,6 +37,10 @@ struct TravelDetailView: View {
                         Text("Hier das wetter einfügen")
                     }
                     .foregroundColor(.black)
+                    Section("Gesamtbetrag") {
+                        Text("\(String(format: "%.2f" ,travel.ticketPrice)) €")
+                    }
+                    .foregroundColor(.black)
                 }
                 .scrollContentBackground(.hidden)
             }
