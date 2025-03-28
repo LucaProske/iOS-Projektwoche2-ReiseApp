@@ -5,15 +5,15 @@
 //  Created by Dietmar Otto on 24.03.25.
 //
 
-import Foundation
+import SwiftUI
 import SwiftData
-@MainActor
+
 class TravelViewModel: ObservableObject {
-    @Published var travels: [Travel] = []
     
-    func deleteTravel(_ travel: Travel) {
-        if let index = travels.firstIndex(where: {$0.id == travel.id}) {
-            travels.remove(at: index)
+    func loadImage(from data: Data?) -> Image? {
+            if let data = data, let uiImage = UIImage(data: data) {
+                return Image(uiImage: uiImage)
+            }
+            return nil
         }
-    }
 }

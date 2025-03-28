@@ -15,28 +15,32 @@ class AddTravelViewModel: ObservableObject {
     var departureDestination: String = ""
     var arrivalDestination: String = ""
     var ticketPriceString: String = ""
-    var selectedImage: UIImage?
+    @Published var selectedImage: UIImage?
     @Published var localTravelers: [Traveler] = []
+    @Published var newImageData: Data? = nil
 
     var isSaveButtonDisabled: Bool {
         title.isEmpty || departureDestination.isEmpty || arrivalDestination.isEmpty || ticketPriceString.isEmpty
     }
 
     func saveTravel(modelContext: ModelContext) {
-        if let ticketPrice = Double(ticketPriceString) {
-            let newTravel = Travel(
-                title: title,
-                travelStart: travelStart,
-                travelEnd: travelEnd,
-                depaturedestination: departureDestination,
-                arrivalDestination: arrivalDestination,
-                ticketPrice: ticketPrice,
-                traveler: localTravelers,
-                createDate: Date()
-            )
-            modelContext.insert(newTravel)
+            if let ticketPrice = Double(ticketPriceString) {
+               
+
+                let newTravel = Travel(
+                    title: title,
+                    travelStart: travelStart,
+                    travelEnd: travelEnd,
+                    depaturedestination: departureDestination,
+                    arrivalDestination: arrivalDestination,
+                    ticketPrice: ticketPrice,
+                    traveler: localTravelers,
+                    createDate: Date(),
+                    imageData: newImageData
+                )
+                modelContext.insert(newTravel)
+            }
         }
-    }
 
     func addLocalTraveler(traveler: Traveler) {
         localTravelers.append(traveler)

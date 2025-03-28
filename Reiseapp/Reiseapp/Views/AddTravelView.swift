@@ -17,7 +17,9 @@ struct AddTravelView: View {
     @State private var newTravelerFirstName = ""
     @State private var newTravelerLastName = ""
     @State private var newTravelerAge: Int?
-
+    @State private var selectedAsset: PhotosPickerItem?
+    @State private var selectedImage: Image?
+    
     var body: some View {
         NavigationStack {
             Form {
@@ -29,8 +31,34 @@ struct AddTravelView: View {
                     TextField("Ankunftsziel", text: $viewModel.arrivalDestination)
                     TextField("Ticketpreis", text: $viewModel.ticketPriceString)
                         .keyboardType(.decimalPad)
-                }
+                    PhotosPicker(
+                                            selection: $selectedAsset,
+                                            matching: .images,
+                                            preferredItemEncoding: .automatic
+                                        ) {
+                                            Text("Foto auswählen")
+                                        }
+                                        .onChange(of: selectedAsset) { _, newValue in
+                                            Task {
+                                                if let data = try? await newValue?.loadTransferable(type: Data.self) {
+                                                    viewModel.newImageData = data
+                                                    if let uiImage = UIImage(data: data) {
+                                                        selectedImage = Image(uiImage: uiImage)
+                                                        viewModel.selectedImage = uiImage
+                                                    }
+                                                }
+                                            }
+                                        }
 
+                                        if let image = selectedImage {
+                                            image
+                                                .resizable()
+                                                .scaledToFit()
+                                                .frame(maxWidth: .infinity)
+                                        }
+                }
+                
+                
                 Section("Reisende") {
                     if viewModel.localTravelers.isEmpty {
                         Text("Noch keine Reisende hinzugefügt.")
@@ -50,7 +78,7 @@ struct AddTravelView: View {
                             }
                         }
                     }
-
+                    
                     HStack {
                         TextField("Vorname", text: $newTravelerFirstName)
                         TextField("Nachname", text: $newTravelerLastName)
@@ -70,7 +98,7 @@ struct AddTravelView: View {
                         .disabled(newTravelerFirstName.isEmpty || newTravelerLastName.isEmpty || newTravelerAge == nil)
                     }
                 }
-
+                
                 Section("Gesamtpreis") {
                     Text("Gesamtpreis: \(viewModel.totalPrice, specifier: "%.2f") €")
                 }
