@@ -9,6 +9,7 @@ import SwiftUI
 
 struct LogInView: View {
     @EnvironmentObject private var viewModel: LoginViewModel
+    @State private var planeOffset: CGFloat = -200
     
     var body: some View {
         ZStack {
@@ -29,8 +30,18 @@ struct LogInView: View {
                         .font(.largeTitle)
                         .foregroundColor(.white)
                         .padding(.bottom, 20)
-                    Spacer()
-                        .frame(height: 134)
+                    Image(systemName: "airplane")
+                                            .font(.title)
+                                            .foregroundColor(.white)
+                                            .offset(x: planeOffset)
+                                            .onAppear {
+                                                withAnimation(.linear(duration: 3).repeatForever(autoreverses: false)) {
+                                                    planeOffset = UIScreen.main.bounds.width + 200 // Endposition rechts außerhalb des Bildschirms
+                                                }
+                                            }
+
+                                        Spacer()
+                                            .frame(height: 34)
                     TextField("E-Mail", text: $viewModel.email)
                         .padding()
                         .background(Color.white.opacity(0.8))
