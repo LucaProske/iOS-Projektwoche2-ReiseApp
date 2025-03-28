@@ -29,7 +29,8 @@ struct LogInView: View {
                         .font(.largeTitle)
                         .foregroundColor(.white)
                         .padding(.bottom, 20)
-                    
+                    Spacer()
+                        .frame(height: 134)
                     TextField("E-Mail", text: $viewModel.email)
                         .padding()
                         .background(Color.white.opacity(0.8))
@@ -37,22 +38,30 @@ struct LogInView: View {
                         .autocapitalization(.none)
                         .keyboardType(.emailAddress)
                     
-                    HStack {
-                        if viewModel.isPasswordVisible {
-                            TextField("Passwort", text: $viewModel.password)
-                                .padding()
+                    ZStack{
+                        HStack {
+                            if viewModel.isPasswordVisible {
+                                TextField("Passwort", text: $viewModel.password)
+                                    .padding()
                                 
-                        } else {
-                            SecureField("Passwort", text: $viewModel.password)
-                                .padding()
-                               
+                            } else {
+                                SecureField("Passwort", text: $viewModel.password)
+                                    .padding()
+                                
+                            }
                         }
-                        Button(action: {
-                            viewModel.isPasswordVisible.toggle()
-                        }) {
-                            Image(systemName: viewModel.isPasswordVisible ? "eye.slash.fill" : "eye.fill")
-                                .foregroundColor(.gray)
-                        }
+                            HStack{
+                                Spacer()
+                                Button(action: {
+                                    viewModel.isPasswordVisible.toggle()
+                                }) {
+                                    Image(systemName: viewModel.isPasswordVisible ? "eye.slash.fill" : "eye.fill")
+                                        .foregroundColor(.gray)
+                                }
+                                Spacer()
+                                    .frame(width:7)
+                            }
+                        
                     }
                     .background(Color.white.opacity(0.8))
                     .cornerRadius(8)
@@ -68,6 +77,11 @@ struct LogInView: View {
                                 }
                             }
                     }
+                    .padding(.horizontal)
+                    .padding(.vertical,3)
+                    .background(Color.white.opacity(0.7))
+                    .cornerRadius(8)
+                    .padding()
                     if viewModel.loginFailed {
                         Text("Login fehlgeschlagen. Bitte überprüfen Sie die E-Mail oder das Passwort.")
                             .foregroundColor(.red)
