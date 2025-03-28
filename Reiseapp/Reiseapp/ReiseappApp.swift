@@ -26,5 +26,6 @@ struct ReiseappApp: App {
         }
         .modelContainer(for: [Travel.self])
         .environmentObject(loginViewModel)
+        .environmentObject(travel)
     }
 }
