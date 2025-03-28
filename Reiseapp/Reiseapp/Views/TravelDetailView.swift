@@ -13,15 +13,7 @@ struct TravelDetailView: View {
     
     var body: some View {
         ZStack {
-            GeometryReader { geometry in
-                Image("background")
-                    .resizable()
-                    .scaledToFill()
-                    .aspectRatio(contentMode: .fill)
-                    .frame(width: geometry.size.width)
-                    .edgesIgnoringSafeArea(.all)
-                    .opacity(0.7)
-            }
+            BackgroundView()
             VStack {
                 Text(travel.title)
                     .font(.title)
@@ -33,8 +25,25 @@ struct TravelDetailView: View {
                 Text(travel.arrivalDestination)
                     .font(.title2)
                 Form {
-                    Text("Abflug: \(travel.travelStart.formatted())")
-                    Text("Rückflug: \(travel.travelEnd.formatted())")
+                    HStack {
+                        Text("Anreise")
+                        Spacer()
+                        Text("\(travel.travelStart, style: .date)")
+                            .environment(\.locale, Locale(identifier: "de_DE"))
+                    }
+                    HStack {
+                        Text("Abreise")
+                        Spacer()
+                        Text("\(travel.travelEnd, style: .date)")
+                            .environment(\.locale, Locale(identifier: "de_DE"))
+                    }
+                    Section("Reisende") {
+                        ForEach(travel.traveler) { travelers in
+                            Text("\(travelers.firstName) \(travelers.lastName)")
+                            
+                        }
+                    }
+                    .foregroundColor(.black)
                     Section("Wetter") {
                         if let weather = viewModel.weather {
                             HStack(spacing: 20) {
@@ -47,7 +56,7 @@ struct TravelDetailView: View {
                                                 image
                                                     .resizable()
                                                     .aspectRatio(contentMode: .fit)
-                                                    .frame(width: 100, height: 150)
+                                                    .frame(width: 100, height: 80)
                                             case .failure:
                                                 Image(systemName: "questionmark.circle")
                                             @unknown default:
@@ -56,11 +65,11 @@ struct TravelDetailView: View {
                                     }
                                 }
 
-                                Text("\(Int(weather.main.temprature))°C")
-                                    .font(.system(size: 48, weight: .bold))
+                                Text("\(Int(weather.main.temprature))°")
+                                    .font(.system(size: 32, weight: .bold))
 
                                 Text(weather.weather.first?.description.capitalized ?? "")
-                                    .font(.title2)
+                                    .font(.title3)
                                     .foregroundColor(.gray)
                             }
                         } else {
@@ -74,8 +83,8 @@ struct TravelDetailView: View {
                     .foregroundColor(.black)
                 }
                 .scrollContentBackground(.hidden)
-               
             }
+            .frame(maxHeight: 670)
         }
         .onAppear {
             viewModel.location = travel.arrivalDestination
