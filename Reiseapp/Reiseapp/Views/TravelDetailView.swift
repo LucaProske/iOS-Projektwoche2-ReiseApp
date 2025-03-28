@@ -26,13 +26,13 @@ struct TravelDetailView: View {
                     .font(.title2)
                 Form {
                     HStack {
-                        Text("Anreise:")
+                        Text("Anreise")
                         Spacer()
                         Text("\(travel.travelStart, style: .date)")
                             .environment(\.locale, Locale(identifier: "de_DE"))
                     }
                     HStack {
-                        Text("Abreise:")
+                        Text("Abreise")
                         Spacer()
                         Text("\(travel.travelEnd, style: .date)")
                             .environment(\.locale, Locale(identifier: "de_DE"))
@@ -65,11 +65,11 @@ struct TravelDetailView: View {
                                     }
                                 }
 
-                                Text("\(Int(weather.main.temprature))°C")
-                                    .font(.system(size: 48, weight: .bold))
+                                Text("\(Int(weather.main.temprature))°")
+                                    .font(.system(size: 32, weight: .bold))
 
                                 Text(weather.weather.first?.description.capitalized ?? "")
-                                    .font(.title2)
+                                    .font(.title3)
                                     .foregroundColor(.gray)
                             }
                         } else {
