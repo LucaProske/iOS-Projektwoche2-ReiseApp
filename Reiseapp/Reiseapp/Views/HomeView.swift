@@ -52,9 +52,11 @@ struct HomeView: View {
                     } label: {
                         Label("Löschen", systemImage: "")
                     }
+                    .tint(.red)
                     Button("Bearbeiten", systemImage: ""){
                         showEditTravelSheet.toggle()
                     }
+                    .tint(.green)
                 }
             }
         }
