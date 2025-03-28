@@ -20,8 +20,9 @@ final class Travel: Identifiable {
     var ticketPrice: Double
     var traveler: [Traveler]
     var createDate: Date
+    @Attribute(.externalStorage) var imageData: Data?
 
-    init(title: String = "", travelStart: Date = Date(), travelEnd: Date = Date(), depaturedestination: String = "", arrivalDestination: String = "", ticketPrice: Double = 0.0, traveler: [Traveler] = [], createDate: Date = Date()) {
+    init(title: String = "", travelStart: Date = Date(), travelEnd: Date = Date(), depaturedestination: String = "", arrivalDestination: String = "", ticketPrice: Double = 0.0, traveler: [Traveler] = [], createDate: Date = Date(), imageData: Data? = nil) {
         self.title = title
         self.travelStart = travelStart
         self.travelEnd = travelEnd
@@ -30,5 +31,6 @@ final class Travel: Identifiable {
         self.ticketPrice = ticketPrice
         self.traveler = traveler
         self.createDate = createDate
+        self.imageData = imageData
     }
 }

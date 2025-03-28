@@ -14,59 +14,69 @@ struct HomeView: View {
     @Environment(\.modelContext) private var context
     @State private var showEditTravelSheet: Bool = false
     var body: some View {
-
-            VStack{
-                Spacer()
-                    .frame(height: 5)
-                List(travels, id: \.self) { travel in
-                    NavigationLink(destination: TravelDetailView(travel: travel)){
-                        HStack{
+        
+        VStack{
+            Spacer()
+                .frame(height: 5)
+            List(travels, id: \.self) { travel in
+                NavigationLink(destination: TravelDetailView(travel: travel)){
+                    HStack{
+                        
+                        if let imageData = travel.imageData, let image = travelViewModel.loadImage(from: imageData) {
+                            image
+                                .resizable()
+                                .scaledToFill()
+                                .frame(width: 50, height: 50)
+                                .clipShape(Circle())
+                                .padding(.trailing, 10)
+                        } else {
                             Image("Wolkenfall")
                                 .resizable()
                                 .scaledToFill()
                                 .frame(width: 50, height: 50)
                                 .clipShape(Circle())
                                 .padding(.trailing, 10)
-                            VStack(alignment: .leading){
-                                Text(travel.title)
-                                    .font(.headline)
-                                Text(travel.arrivalDestination)
-                                    .font(.subheadline)
-                                    .foregroundStyle(.secondary)
-                            }
                         }
-                    }
-                    .swipeActions {
-                        Button(role: .destructive){
-                            context.delete(travel)
-                        } label: {
-                            Label("Löschen", systemImage: "")
-                        }
-                        Button("Bearbeiten", systemImage: ""){
-                            showEditTravelSheet.toggle()
+                        VStack(alignment: .leading){
+                            Text(travel.title)
+                                .font(.headline)
+                            Text(travel.arrivalDestination)
+                                .font(.subheadline)
+                                .foregroundStyle(.secondary)
                         }
                     }
                 }
-            }
-            .scrollContentBackground(.hidden)
-            .navigationTitle("Meine Reisen")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar{
-                Button("add", systemImage: "plus") {
-                    showAddTravelSheet.toggle()
+                .swipeActions {
+                    Button(role: .destructive){
+                        context.delete(travel)
+                    } label: {
+                        Label("Löschen", systemImage: "")
+                    }
+                    Button("Bearbeiten", systemImage: ""){
+                        showEditTravelSheet.toggle()
+                    }
                 }
-                .tint(Color.green)
             }
-            .sheet(isPresented: $showAddTravelSheet) {
-                AddTravelView()
-                    .presentationDragIndicator(.visible)
-                    .presentationDetents([.large])
+        }
+        .scrollContentBackground(.hidden)
+        .navigationTitle("Meine Reisen")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar{
+            Button("add", systemImage: "plus") {
+                showAddTravelSheet.toggle()
             }
-            .sheet(isPresented: $showEditTravelSheet) {
-                EditTravelDetailView()
-                    .presentationDragIndicator(.visible)
-                    .presentationDetents([.large])
-            }
+            .tint(Color.green)
+        }
+        .sheet(isPresented: $showAddTravelSheet) {
+            AddTravelView()
+                .presentationDragIndicator(.visible)
+                .presentationDetents([.large])
+        }
+        .sheet(isPresented: $showEditTravelSheet) {
+            EditTravelDetailView()
+                .presentationDragIndicator(.visible)
+                .presentationDetents([.large])
+        }
     }
 }
 
